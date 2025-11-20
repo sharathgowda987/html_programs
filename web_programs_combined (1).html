@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Web Programming - Questions & Code</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;line-height:1.5;margin:24px;background:#f7f7fb;color:#111}
+    h1{margin-bottom:4px}
+    header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    nav{margin:12px 0;padding:8px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+    nav a{display:inline-block;margin:6px 10px;color:#0366d6;text-decoration:none}
+    section{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(12,24,40,0.06);margin:18px 0}
+    pre{background:#0b0f12;color:#e6eef6;padding:12px;border-radius:6px;overflow:auto;white-space:pre-wrap}
+    .meta{color:#555;font-size:0.95rem;margin-bottom:8px}
+    .code-title{font-weight:600;margin:6px 0}
+    .top-links{font-size:0.95rem}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:#0366d6;color:white;text-decoration:none}
+    details{margin-top:8px}
+    footer{color:#666;font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Web Programming — Questions & Code</h1>
+      <div class="meta">Combined from your uploaded file.</div>
+    </div>
+    <div style="margin-left:auto" class="top-links">
+      <a class="btn" href="#programs">Jump to Programs</a>
+    </div>
+  </header>
+
+  <nav>
+    <strong>Programs:</strong>
+    <a href="#p1">Program 01</a>
+    <a href="#p2">Program 02</a>
+    <a href="#p3">Program 03</a>
+    <a href="#p4">Program 04</a>
+    <a href="#p5">Program 05</a>
+    <a href="#p6">Program 06</a>
+    <a href="#p7">Program 07</a>
+    <a href="#p8">Program 08</a>
+    <a href="#p9">Program 09</a>
+    <a href="#p10">Program 10</a>
+    <a href="#p11">Program 11</a>
+    <a href="#p12">Program 12</a>
+    <a href="#p13">Program 13</a>
+    <a href="#p14">Program 14</a>
+    <a href="#p15">Program 15</a>
+    <a href="#p16">Program 16</a>
+  </nav>
+
+  <main id="programs">
+    <section id="p1">
+      <h2>Program 01 — Form Validation</h2>
+      <div class="meta">Create a form with textboxes, radio buttons, checkboxes, validate email &amp; 10-digit mobile, alert if empty.</div>
+      <div class="code-title">HTML + JavaScript</div>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Form Validation&lt;/title&gt;
+  &lt;script&gt;
+    function validateForm(){
+      const email = document.getElementById("email").value;
+      const mobile = document.getElementById("mobile").value;
+      const textbox = document.getElementById("textbox").value;
+      let isValid = true;
+      let errorMessage = "";
+
+      if(!validateEmail(email)) {
+        errorMessage+= "Invalid email format.\n";
+        isValid = false;
+      }
+
+      if(mobile.length!==10) {
+        errorMessage += "Mobile number should be 10 digits.\n";
+        isValid=false;
+      }
+
+      if(email === ""||mobile ==="" ||textbox ==="") {
+        errorMessage+="Please fill in all fields. \n";
+        isValid=false;
+      }
+
+      if(!isValid) {
+        alert(errorMessage);
+      }
+
+      return isValid;
+    }
+
+    function validateEmail(email) {
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      return emailRegex.test(email);
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h2&gt;Form Validation&lt;/h2&gt;
+ &lt;form onsubmit="return validateForm()"&gt;
+  Email: &lt;input type="text" id="email"&gt;&lt;br&gt;&lt;br&gt;
+  Mobile Number: &lt;input type="text" id="mobile"&gt;&lt;br&gt;&lt;br&gt;
+  Address: &lt;input type="text" id="textbox"&gt;&lt;br&gt;&lt;br&gt;
+
+  Gender:
+  &lt;input type="radio" id="male" name="gender" value="male"&gt;
+  &lt;label for="male"&gt;Male&lt;/label&gt;
+  &lt;input type="radio" id="female" name="gender" value="female"&gt;
+  &lt;label for="female"&gt;Female&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+  Interests:
+  &lt;input type="checkbox" id="music" name="interest" value="music"&gt;
+  &lt;label for="music"&gt;Music&lt;/label&gt;
+  &lt;input type="checkbox" id="sports" name="interest" value="sports"&gt;
+  &lt;label for="sports"&gt;Sports&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+  &lt;input type="submit" value="Submit"&gt;
+ &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p2">
+      <h2>Program 02 — Math Expression Evaluator</h2>
+      <div class="meta">Accept a mathematical expression in a form and evaluate it (JS eval).</div>
+      <div class="code-title">HTML + JavaScript</div>
+      <pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Math Expression Evaluator&lt;/title&gt;
+&lt;script&gt;
+function evaluateExpression()
+{
+  const expression = document.getElementById('expression').value;
+  try {
+    const result = eval(expression);
+    document.getElementById('result').textContent = `Result: ${result}`;
+  } catch(error) {
+    document.getElementById('result').textContent = "Invalid expression or operation.";
+  }
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Math Expression Evaluator&lt;/h2&gt;
+&lt;form&gt;
+Enter a Mathematical Expression:
+&lt;input type="text" id="expression"&gt;
+&lt;input type="button" value="Evaluate" onclick="evaluateExpression()"&gt;
+&lt;/form&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p3">
+      <h2>Program 03 — Dynamic Effects / Layers</h2>
+      <div class="meta">Page with layers &amp; basic animation (move images by entering coordinates).</div>
+      <div class="code-title">HTML + JS</div>
+      <pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Basic Animation&lt;/title&gt;
+&lt;style&gt;
+#layer1{position:absolute; top:50px;left:50px;}
+#layer2{position:absolute; top:50px;left:400px;}
+#layer3{position:absolute; top:50px;left:800px;}
+&lt;/style&gt;
+&lt;script&gt;
+function moveImage(layer) {
+  var top = window.prompt("Enter top value");
+  var left = window.prompt("Enter left value");
+  document.getElementById(layer).style.top = top + 'px';
+  document.getElementById(layer).style.left = left + 'px';
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id="layer1"&gt;&lt;img src="ball.jpg" onclick="moveImage('layer1')" alt="Image"/&gt;&lt;/div&gt;
+&lt;div id="layer2"&gt;&lt;img src="ball.jpg" onclick="moveImage('layer2')" alt="Image"/&gt;&lt;/div&gt;
+&lt;div id="layer3"&gt;&lt;img src="ball.jpg" onclick="moveImage('layer3')" alt="Image"/&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p4">
+      <h2>Program 04 — Sum of N Natural Numbers</h2>
+      <div class="meta">Use a user-defined function to find sum of first N natural numbers.</div>
+      <div class="code-title">HTML + JS</div>
+      <pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Sum of N numbers&lt;/title&gt;
+&lt;script&gt;
+function sum() {
+  var n = prompt("Enter a number",0);
+  var num = parseInt(n);
+  var sum = 0;
+  for(var i=1;i<=num;i++){
+    sum = sum + i;
+  }
+  document.writeln("Sum of "+num+" natural numbers: "+sum);
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;center&gt;&lt;h1&gt;Finding sum of natural numbers using JavaScript&lt;/h1&gt;
+&lt;input type="button" onclick="sum()" value="sum"/&gt;
+&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p5">
+      <h2>Program 05 — Current Date in Words</h2>
+      <div class="meta">Use arrays to print day, month, year in words.</div>
+      <div class="code-title">HTML + JS</div>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Current Date in Words&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Current Date in Words&lt;/h2&gt;
+&lt;p id="dateInWords"&gt;&lt;/p&gt;
+&lt;script&gt;
+const daysOfWeek = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const monthsOfYear = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const currentDate = new Date();
+const day = daysOfWeek[currentDate.getDay()];
+const month = monthsOfYear[currentDate.getMonth()];
+const year = currentDate.getFullYear();
+const currentDateInWords = `${day}, ${month} ${currentDate.getDate()}, ${year}`;
+document.getElementById('dateInWords').textContent = "Current date in words: " + currentDateInWords;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p6">
+      <h2>Program 06 — Student Information (Total / Average / Result / Grade)</h2>
+      <div class="meta">Form for student marks and JavaScript to compute totals and grade.</div>
+      <div class="code-title">HTML + JS</div>
+      <pre>&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Student Information Form&lt;/title&gt;
+&lt;script&gt;
+function calculateResult() {
+  var math = parseFloat(document.getElementById('math').value) || 0;
+  var science = parseFloat(document.getElementById('science').value) || 0;
+  var english = parseFloat(document.getElementById('english').value) || 0;
+  var totalMarks = math + science + english;
+  var average = totalMarks / 3;
+  var result = (math>=35 && science>=35 && english>=35) ? "Pass" : "Fail";
+  var grade = 'F';
+  if(average>=90) grade='A+';
+  else if(average>=80) grade='A';
+  else if(average>=70) grade='B';
+  else if(average>=60) grade='C';
+  else if(average>=50) grade='D';
+  document.getElementById('totalMarks').value = totalMarks.toFixed(2);
+  document.getElementById('average').value = average.toFixed(2);
+  document.getElementById('result').value = result;
+  document.getElementById('grade').value = grade;
+}
+&lt;/script&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Student Information&lt;/h2&gt;
+&lt;form&gt;
+Math: &lt;input type="number" id="math"&gt;&lt;br&gt;&lt;br&gt;
+Science: &lt;input type="number" id="science"&gt;&lt;br&gt;&lt;br&gt;
+English: &lt;input type="number" id="english"&gt;&lt;br&gt;&lt;br&gt;
+&lt;input type="button" value="Calculate" onclick="calculateResult()"&gt;
+&lt;/form&gt;
+&lt;br&gt;
+&lt;h2&gt;Result Details&lt;/h2&gt;
+Total Marks: &lt;input type="text" id="totalMarks" readonly&gt;&lt;br&gt;&lt;br&gt;
+Average: &lt;input type="text" id="average" readonly&gt;&lt;br&gt;&lt;br&gt;
+Result: &lt;input type="text" id="result" readonly&gt;&lt;br&gt;&lt;br&gt;
+Grade: &lt;input type="text" id="grade" readonly&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p7">
+      <h2>Program 07 — Employee Information (Salary Computation)</h2>
+      <div class="meta">Calculate HRA, DA, PF, Tax, Gross, Deduction, Net pay.</div>
+      <div class="code-title">HTML + JS</div>
+      <pre>&lt;html&gt;
+&lt;head&gt;&lt;script&gt;
+function show(){
+  var name = document.getElementById("txtname").value;
+  var num = document.getElementById("txtnum").value;
+  var sal = parseFloat(document.getElementById("txtsal").value) || 0;
+  var hra = (sal * 40) / 100;
+  var da = (sal * 60) / 100;
+  var gross = sal + hra + da;
+  var pf = (sal * 13) / 100;
+  var tax = (sal * 20) / 100;
+  var deduct = pf + tax;
+  var net = gross - deduct;
+  document.getElementById("report").innerHTML = 
+    "&lt;b&gt;Employee Name: &lt;/b&gt;" + name + "&lt;br&gt;" +
+    "&lt;b&gt;Employee Number: &lt;/b&gt;" + num + "&lt;br&gt;" +
+    "&lt;b&gt;Basic salary: &lt;/b&gt;" + sal + "&lt;br&gt;" +
+    "&lt;b&gt;HRA: &lt;/b&gt;" + hra + "&lt;br&gt;" +
+    "&lt;b&gt;DA: &lt;/b&gt;" + da + "&lt;br&gt;" +
+    "&lt;b&gt;Gross Salary: &lt;/b&gt;" + gross + "&lt;br&gt;" +
+    "&lt;b&gt;PF: &lt;/b&gt;" + pf + "&lt;br&gt;" +
+    "&lt;b&gt;Tax: &lt;/b&gt;" + tax + "&lt;br&gt;" +
+    "&lt;b&gt;Deduction: &lt;/b&gt;" + deduct + "&lt;br&gt;" +
+    "&lt;b&gt;Net Salary: &lt;/b&gt;" + net + "&lt;br&gt;";
+}
+&lt;/script&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;center&gt;&lt;h1&gt;Employee Detail Form&lt;/h1&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;td&gt;Employee Name:&lt;/td&gt;&lt;td&gt;&lt;input type="text" id="txtname"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Employee Number:&lt;/td&gt;&lt;td&gt;&lt;input type="text" id="txtnum"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Basic Salary:&lt;/td&gt;&lt;td&gt;&lt;input type="text" id="txtsal"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;input type="button" onclick="show()" value="Salary Report"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="reset" value="Reset"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div id="report"&gt;&lt;/div&gt;&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p8">
+      <h2>Program 08 — PHP Background Color by Day</h2>
+      <div class="meta">Change page background based on day using PHP array.</div>
+      <div class="code-title">PHP (server-side)</div>
+      <pre>&lt;?php
+$dayColors = [
+ 'Sunday' =&gt; '#ffcccb',
+ 'Monday' =&gt; '#ffebcd',
+ 'Tuesday' =&gt; '#add8e6',
+ 'Wednesday' =&gt; '#98fb98',
+ 'Thursday' =&gt; '#f0e68c',
+ 'Friday' =&gt; '#dda0dd',
+ 'Saturday' =&gt; '#c0c0c0'
+];
+$currentDay = date('l');
+$backgroundColor = '#ffffff';
+if (array_key_exists($currentDay, $dayColors)) {
+  $backgroundColor = $dayColors[$currentDay];
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt; body { background-color: &lt;?php echo $backgroundColor; ?&gt;; } &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome! Today is &lt;?php echo $currentDay; ?&gt;&lt;/h1&gt;
+&lt;/body&gt;&lt;/html&gt;</pre>
+      <div class="meta">Note: PHP files must be served from a PHP-capable web server to execute.</div>
+    </section>
+
+    <section id="p9">
+      <h2>Program 09 — Primes &amp; Fibonacci (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+// Prime numbers (first 15)
+$count = 0;
+$num = 2;
+echo "&lt;h3&gt;Prime numbers:&lt;/h3&gt;";
+while ($count &lt; 15) {
+  $div_count = 0;
+  for ($i = 1; $i &lt;= $num; $i++) {
+    if (($num % $i) == 0) { $div_count++; }
+  }
+  if ($div_count &lt; 3) {
+    echo $num . " , ";
+    $count++;
+  }
+  $num++;
+}
+
+// Fibonacci (first 12)
+$num = 0;
+$n1 = 0;
+$n2 = 1;
+echo "&lt;h3&gt;Fibonacci series (first 12 numbers): &lt;/h3&gt;";
+echo $n1 . ' ' . $n2 . ' ';
+while ($num &lt; 10) {
+  $n3 = $n2 + $n1;
+  echo $n3 . ' ';
+  $n1 = $n2;
+  $n2 = $n3;
+  $num++;
+}
+?&gt;</pre>
+    </section>
+
+    <section id="p10">
+      <h2>Program 10 — Remove Duplicates from Sorted List (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+function removeDuplicates($arr){
+  $n = count($arr);
+  if($n == 0 || $n == 1) return $arr;
+  $unique = [];
+  $unique[] = $arr[0];
+  for($i=1;$i<$n;$i++){
+    if($arr[$i] != $arr[$i-1]) $unique[] = $arr[$i];
+  }
+  return $unique;
+}
+?&gt;</pre>
+    </section>
+
+    <section id="p11">
+      <h2>Program 11 — Print Pattern (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+$rows = 5;
+for($i = $rows; $i >= 1; $i--){
+  for($k = 1; $k <= $i; $k++){
+    echo "*";
+  }
+  echo "&lt;br&gt;";
+}
+?&gt;</pre>
+    </section>
+
+    <section id="p12">
+      <h2>Program 12 — Search Data by Criteria (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+$user = [
+  ['id'=>1,'name'=>'Anjali','age'=>20,'email'=>'anjali@example.com'],
+  ['id'=>2,'name'=>'Neena','age'=>19,'email'=>'neena@example.com'],
+  ['id'=>3,'name'=>'Madhu','age'=>22,'email'=>'madhu@example.com'],
+  ['id'=>4,'name'=>'Vinay','age'=>21,'email'=>'vinay@example.com']
+];
+function searchData($data,$criteria,$value){
+  $results = [];
+  foreach($data as $item){
+    if($item[$criteria] == $value) $results[] = $item;
+  }
+  return $results;
+}
+$searchCriteria = 'age';
+$searchValue = 19;
+$searchResults = searchData($user,$searchCriteria,$searchValue);
+?&gt;</pre>
+    </section>
+
+    <section id="p13">
+      <h2>Program 13 — Generate CAPTCHA (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+session_start();
+function generateCaptcha($length=6){
+  $characters = 'ABCDEFGHIJKLOMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  $captcha = '';
+  $charLength = strlen($characters);
+  for($i=0;$i<$length;$i++){
+    $captcha .= $characters[rand(0,$charLength-1)];
+  }
+  $_SESSION['captcha'] = $captcha;
+  return $captcha;
+}
+$captchaCode = generateCaptcha(6);
+echo "Generated Captcha: $captchaCode";
+?&gt;</pre>
+    </section>
+
+    <section id="p14">
+      <h2>Program 14 — Cookies (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+$cookie_name = "UserID";
+$cookie_value = "ABCD";
+$expiration_time = time() + (24*3600);
+setcookie($cookie_name,$cookie_value,$expiration_time,"/");
+?&gt;
+&lt;?php if(isset($_COOKIE[$cookie_name])) echo "Value: ".$_COOKIE[$cookie_name]; ?&gt;</pre>
+    </section>
+
+    <section id="p15">
+      <h2>Program 15 — Simple College Webpage (PHP + HTML)</h2>
+      <div class="code-title">PHP + HTML</div>
+      <pre>&lt;html&gt;&lt;head&gt;&lt;title&gt;College Website&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Welcome to Our College&lt;/h1&gt;
+&lt;?php
+$courses = ['Computer Science','Engineering','Business','Arts','Science'];
+echo "&lt;ul&gt;";
+foreach($courses as $course) { echo "&lt;li&gt;$course&lt;/li&gt;"; }
+echo "&lt;/ul&gt;";
+?&gt;
+&lt;/body&gt;&lt;/html&gt;</pre>
+    </section>
+
+    <section id="p16">
+      <h2>Program 16 — Exception Handling (PHP)</h2>
+      <div class="code-title">PHP</div>
+      <pre>&lt;?php
+try {
+  $numerator = 10;
+  $denominator = 2;
+  if($denominator === 0) throw new Exception("Division by zero error");
+  $result = $numerator / $denominator;
+  echo "Result of division:".$result;
+  $dateString = '2023-12-25';
+  $dateFormat = 'Y-m-d';
+  $date = DateTime::createFromFormat($dateFormat,$dateString);
+  if(!$date || $date->format($dateFormat) !== $dateString) throw new Exception("Invalid date format");
+  echo "Date is valid:".$dateString;
+} catch(Exception $e) {
+  echo "Error:".$e->getMessage();
+}
+?&gt;</pre>
+    </section>
+
+    <footer>
+      Source file: uploaded document at <code>/mnt/data/51b9a119-1696-45e4-bf15-402cc965f984.docx</code>.
+    </footer>
+  </main>
+</body>
+</html>
