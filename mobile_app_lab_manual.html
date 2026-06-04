@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mobile Application Development Lab Manual</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;margin:20px;line-height:1.6}
+h1{text-align:center;color:#333}
+section{background:white;padding:15px;margin:15px 0;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+h2{color:#0056b3}
+pre{background:#111;color:#0f0;padding:10px;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Mobile Application Development Lab Manual</h1>
+
+<p>Mobile Application Development Lab Manual</p>
+<p>Creating a “Hello world” Application.</p>
+<p>Creating an application that displays a message based on the screen orientation.</p>
+<p>Create an application to develop a login window using UI controls.</p>
+<p>Create an application to implement a new activity using explicit intent, implicit intent and content provider.</p>
+<p>Create an application that displays a custom-designed Opening Screen.</p>
+<p>Create a UI with all views.</p>
+<p>Create a menu in Application.</p>
+<p>Read/ write the Local data.</p>
+<p>Create / Read / Write data with database (SQLite).</p>
+<p>Create an application to send SMS and receive SMS.</p>
+<p>Create an application to send an e-mail.</p>
+<p>Display Map based on the Current/given location.</p>
+<p>Create a sample application with login module(check user name and password). On successful login, change the TextView “Login Successful”. On login fail alert using Toast “login fail”</p>
+<p>Learn to deploy Android applications.</p>
+<section><h2>Program 1: Creating “Hello World” Application.</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Specify the Name of your project (Pgm1) -> Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>Update the following code in activity_main.xml and MainActivity.java</p>
+<p>Click Run app or shift+F10 to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 2: Creating an application that displays message based on the screen orientation. Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Specify the Name of your project (Pgm2) -> Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create another activity, right-click on app -> new -> Activity -> Empty views Activity.</p>
+<p>Enter Activity Name as MainActivity2.java and Layout Name as activity_main2.xml ->Finish</p>
+<p>Update the code in app-> manifests-> AndroidManifest.xml</p>
+<p>Replace the code below in pages -> Click Run App or Shift+F10 to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>res/layout/activity_main2.xml</p>
+<p>MainActivity2.java</p>
+<p>AndroidManifest.xml</p>
+<p>OUTPUT:</p>
+</section>
+<section><h2>Program 3: Create an application to develop Login Window using UI control Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm3 -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create background resources (background.xml)</p>
+<p>Right-click app/res/drawable -> New Drawable Resource File.</p>
+<p>Set filename as background.xml, Root Element as shape -> click ok.</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/drawable/background.xml</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 4: Create an application to implement new activity using explicit intent, implicit intent and content provider.</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm4 -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create another activity, File -> new -> Activity -> Empty views Activity.</p>
+<p>Activity Name as SecondActivity.java and Layout Name as activity_second.xml ->Finish.</p>
+<p>Open app-> manifests-> AndroidManifest.xml, add the following code just above the existing <activity> tag.</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>activity_second.xml</p>
+<p>SecondActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 5: Create an application that displays a custom-designed opening screen. Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm5-></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create another activity, File -> new -> Activity -> Empty views Activity.</p>
+<p>Activity Name as HomeActivity.java and Layout Name as activity_home.xml->Finish</p>
+<p>To add an image: Right-click on the res/drawable folder -> paste an image</p>
+<p>Open app->Manifests->AndroidManifest.xml, add the following code just above the existing</p>
+<p><activity> tag.</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>res/layout/activity_home.xml</p>
+<p>HomeActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 6: Create a UI with all views. Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name:Pgm6 -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To add an image: Right-click on the res/drawable folder -> paste an image</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 7: Create menu in Application. Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next ->Name: Pgm7-></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create a Menu Resource File: Right-click the res folder -> New -> Android Resource File, and name the file as menu, select Resource Type as Menu ->OK</p>
+<p>Update the existing android:theme in the AndroidManifest.xml file inside the</p>
+<p>‘<application>’ tag with the code below:</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/menu/menu.xml</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 8: Read/Write the Local data. Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm8-></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 9: Create /Read/Write data with database(SQLite). Steps:</h2>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm9 -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>To create a DBHelper class: Right-click on the com.example.com -> New ->Java Class</p>
+<p>and name the file as DBHelper -> class.</p>
+<p>Replace the following code in pages -> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>DBHelper.java</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 10: Create an application to send SMS and receive SMS.</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name:SMS -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0). -> Finish.</p>
+<p>Go to AndroidManifest.xml -> Add the following permission just above the existing</p>
+<p><application> tag.</p>
+<p>Replace the following code in pages-> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 11: Create an application to send an email.</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm11 -</p>
+<p>> Language: Java -> SDK: API 24(“Nougat”, Android 7.0). -> Finish.</p>
+<p>Replace the following code in pages-> Run App to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 12: Display Map based on the current/given location.</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: MapDemo -></p>
+<p>Language: Java -> SDK: API 24(“Nougat”, Android 7.0). -> Finish.</p>
+<p>Navigate app → Gradle Scripts → build.gradle(Module: app) -> Find dependencies { } -> Add the following lines:</p>
+<p>Click Sync Now (top bar).</p>
+<p>Generate an API Key from Google Cloud Console and enable the Maps SDK.</p>
+<p>Add the API key inside the existing <application> tag in AndroidManifest.xml:</p>
+<p>Paste the following permissions above the existing <application> tag in AndroidManifest.xml:</p>
+<p>Replace the following code in activity_main.xml and MainActivity.java -> Run app</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 13: Create a sample application with a login module (check the username and password). On successful login, change the TextView “Login Successful”. On login fail alert using Toast “Login Fail”</h2>
+<p>Steps:</p>
+<p>Open Android Studio -> Click New Project -> Empty Views Activity -> Next -> Name: Pgm13 -</p>
+<p>> Language: Java -> SDK: API 24(“Nougat”, Android 7.0) -> Finish.</p>
+<p>Replace the code in pages -> Click Run App or Shift+F10 to execute the application.</p>
+<p>res/layout/activity_main.xml</p>
+<p>MainActivity.java</p>
+<p>OUTPUT</p>
+</section>
+<section><h2>Program 14: Learn to deploy Android applications.</h2>
+<p>Steps:</p>
+<p>Prepare App (use Program 1 “Hello world” Application).</p>
+<p>Run the app on an emulator or mobile device to ensure it works properly.</p>
+<p>Generate Signed APK (Android Package Kit) of your app:</p>
+<p>In Android Studio, Click Build → Generate Signed Bundle / APK</p>
+<p>Create a new keystore or use an existing one. A keystore is a binary file that contains a set of private keys.</p>
+<p>Choose location for .jks file</p>
+<p>Configure the build type (release) and signing configuration.</p>
+<p>Generate the signed APK file.</p>
+<p>Test Your Signed APK:</p>
+<p>Install the APK on various devices and perform thorough testing.</p>
+<p>To Release on Google Play Console:</p>
+<p>Sign in to the Google Play Console (https://play.google.com/apps/publish).</p>
+<p>Create a new app entry if this is your first release or select an existing app.</p>
+<p>Complete all the required information for the app listing, including the title, description, screenshots, and categorization.</p>
+<p>Upload your signed APK file.</p>
+<p>Set pricing and distribution options.</p>
+<p>Complete required policies and app content sections.</p>
+<p>Review everything and click Publish.</p>
+<p>After approval, your app will be available on the Google Play Store.</p>
+<p>Other Distribution Channels (Optional):</p>
+<p>You can distribute your app through channels like Amazon Appstore, Samsung Galaxy Store, or third-party marketplaces in addition to Google Play. Follow their guidelines.</p>
+<p>Monitor and Update:</p>
+<p>Keep an eye on user feedback and app performance metrics through the Google Play Console.</p>
+<p>OUTPUT</p>
+</section></body></html>
